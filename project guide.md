@@ -1,4 +1,4 @@
-# CHA-BAGAN OPS AI — Winning Architecture & Step-by-Step Development Plan
+# CHA-BAGAN OPS AI — Architecture & Step-by-Step Development Plan
 
 এই প্রজেক্টটি এমনভাবে তৈরি করা হবে, যাতে শুধু একটি সুন্দর AI dashboard না হয়; বরং judges-দের সামনে একটি **working, intelligent, safe and fully demonstrable Agentic AI system** উপস্থাপন করা যায়।
 
