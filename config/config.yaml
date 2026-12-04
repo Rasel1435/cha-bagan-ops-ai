@@ -1,0 +1,15 @@
+slo:
+  objective: 0.999
+  window_days: 30
+ladder:
+  - {long: "1h", short: "5m", burn: 14.4}
+  - {long: "6h", short: "30m", burn: 6}
+  - {long: "1d", short: "2h", burn: 3}
+  - {long: "3d", short: "6h", burn: 1}
+exclusions:
+  canary: true
+  mesh_rejected: true
+  retry_of_failed: true
+safety:
+  recent_human_change_minutes: 30
+  emergency_pattern: "^EMERGENCY-"
