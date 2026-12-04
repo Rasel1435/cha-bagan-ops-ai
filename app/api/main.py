@@ -4,6 +4,8 @@ import yaml
 from fastapi import FastAPI, HTTPException
 
 from app.adapters.fixture_loader import list_scenarios, load_scenario
+from app.adapters.reasoning_rules import RulesReasoning
+from app.core.attribution import attribute
 from app.core.slo import budget_status, compute_indicator, evaluate_ladder
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "config.yaml"
@@ -54,3 +56,13 @@ def indicator(scenario_id: str):
                            objective, cfg["slo"]["window_days"])
     return {"scenario": sc["id"], "title": sc["title"], "window": sc["window"],
             "indicator": ind, "burn": burn, "budget": budget}
+
+
+@app.get("/attribution/{scenario_id}")
+def attribution(scenario_id: str):
+    try:
+        sc = load_scenario(scenario_id.upper())
+    except FileNotFoundError:
+        raise HTTPException(404, f"Scenario {scenario_id} not found")
+    result = attribute(sc["raw"], RulesReasoning())
+    return {"scenario": sc["id"], "title": sc["title"], "reasoning_adapter": "rules", "attribution": result}
