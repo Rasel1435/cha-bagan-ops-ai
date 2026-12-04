@@ -1,0 +1,23 @@
+{
+  "services": [
+    {
+      "name": "cha-bagan-api",
+      "tier": "tier-1",
+      "owner_team": "core-platform"
+    }
+  ],
+  "incidents": [
+    {
+      "external_id": "INC-1001",
+      "service_name": "cha-bagan-api",
+      "title": "Elevated p99 latency on ingestion endpoint",
+      "severity": "sev2",
+      "status": "open",
+      "observed_at": "2026-12-04T17:00:00+00:00",
+      "details": {
+        "p99_ms": 840,
+        "error_rate": 0.015
+      }
+    }
+  ]
+}

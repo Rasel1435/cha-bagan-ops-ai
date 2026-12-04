@@ -1,0 +1,9 @@
+{
+  "fixtures": [
+    {
+      "scenario": "baseline",
+      "fixture_version": "1.0.0",
+      "file": "baseline/incident_001.json"
+    }
+  ]
+}
