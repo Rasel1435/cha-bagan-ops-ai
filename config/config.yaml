@@ -13,3 +13,4 @@ exclusions:
 safety:
   recent_human_change_minutes: 30
   emergency_pattern: "^EMERGENCY-"
+burn_window_assumption: sustained   # or: clean_prior
